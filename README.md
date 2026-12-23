@@ -14,11 +14,11 @@ Download the appropriate file for your system from the latest release. [Releases
 
 ### macOS (Apple Silicon)
 
-Download the `macos-arm` file. After downloading, right-click the app and select "Open". If that doesn't work, go to System Settings > Privacy & Security and click "Open Anyway" next to the blocked app message. Apple code signing is coming soon.
+Download the `mac-arm` file, open it, and drag the app to Applications.
 
 ### macOS (Intel)
 
-Download the `macos-intel` file. Follow the same steps as above to allow the app to run.
+Download the `mac-intel` file, open it, and drag the app to Applications.
 
 ### Windows
 
@@ -109,7 +109,7 @@ The **Calibrated** mode is useful when the target plugin has a non-standard para
 ## Development
 
 - Rust toolchain (install via [rustup](https://rustup.rs))
-- Node.js 18+
+- Node.js 22.22.2+
 - npm 9+
 
 **Linux additional deps:**
@@ -131,6 +131,9 @@ npm run tauri dev
 ```bash
 npm run tauri build
 ```
+
+No Apple key needed. Local Mac builds are ad-hoc signed. Mac release builds
+get signed and notarized by the Release workflow.
 
 ### Testing
 

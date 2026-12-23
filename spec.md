@@ -530,7 +530,7 @@ jobs:
 ### 10.5 GitHub Actions — Release
 
 **File:** `.github/workflows/release.yml`
-**Trigger:** Push to the `release` branch.
+**Trigger:** Push to the `release` branch. Manual runs build and sign everything but never create a release.
 **Versioning:** Semver, read from `src-tauri/tauri.conf.json` → `version` field. The release tag and GitHub Release title are derived from this version.
 
 ```yaml
@@ -633,7 +633,8 @@ jobs:
 
 **Notes:**
 
-- macOS code signing secrets are commented out — uncomment and configure in GitHub repo secrets when an Apple Developer account is available
+- The YAML above is the original sketch; `.github/workflows/release.yml` is the source of truth
+- macOS builds are signed with the sndwrks Developer ID and notarized (app and DMG). The six `APPLE_*` secrets live in the `release-signing` GitHub environment, which only `main` and `release` can use. The build fails if a secret is missing or a signature check fails
 - The release is created as a draft so artifacts from all matrix jobs can attach before publishing
 - If the tag `v{version}` already exists, the workflow will fail — bump the version before pushing to `release`
 
